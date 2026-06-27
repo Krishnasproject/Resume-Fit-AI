@@ -35,12 +35,9 @@ async def custom_rate_limit_handler(request: Request, exc: RateLimitExceeded):
     )
 
 # Configure CORS
-# In production, this should be restricted to the actual frontend domain
-origins = [
-    "http://localhost:5173",  # Standard Vite port
-    "http://127.0.0.1:5173",
-    "http://localhost:3000",  # Backup port
-]
+# Loaded dynamically from settings (defaults to localhost URLs)
+from app.config import settings
+origins = settings.allowed_origins.split(",")
 
 app.add_middleware(
     CORSMiddleware,
