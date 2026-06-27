@@ -1,7 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
 import './App.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/analyze';
+// Load base API URL or full endpoint from environment variables
+let API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/analyze';
+
+// If API_URL is set to a base URL (e.g., https://resume-fit-ai.onrender.com),
+// automatically append the correct endpoint to avoid CORS issues and 404s
+if (API_URL && !API_URL.endsWith('/api/analyze') && !API_URL.endsWith('/api/analyze/')) {
+  const cleanBase = API_URL.endsWith('/') ? API_URL.slice(0, -1) : API_URL;
+  API_URL = `${cleanBase}/api/analyze`;
+}
 
 function App() {
   // Navigation State: 'landing', 'workspace', 'results'

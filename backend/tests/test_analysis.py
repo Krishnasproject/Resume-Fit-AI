@@ -126,3 +126,13 @@ def test_analyze_rate_limiting(mock_pdf_parser, mock_gemini_analysis):
     response = client.post("/api/analyze", files=files, data=data)
     assert response.status_code == 429
     assert "Too many requests" in response.json()["detail"]
+
+
+def test_root():
+    """Test root route returns welcome message and healthy status."""
+    response = client.get("/")
+    assert response.status_code == 200
+    res_data = response.json()
+    assert "Welcome to ResumeFit AI API" in res_data["message"]
+    assert res_data["status"] == "healthy"
+

@@ -37,7 +37,8 @@ async def custom_rate_limit_handler(request: Request, exc: RateLimitExceeded):
 # Configure CORS
 # Loaded dynamically from settings (defaults to localhost URLs)
 from app.config import settings
-origins = settings.allowed_origins.split(",")
+# Split, trim whitespace, and remove trailing slashes for correct CORS matching
+origins = [origin.strip().rstrip("/") for origin in settings.allowed_origins.split(",") if origin.strip()]
 
 app.add_middleware(
     CORSMiddleware,
@@ -46,6 +47,16 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.get("/")
+async def root():
+    """Root endpoint returning API status."""
+    return {
+        "message": "Welcome to ResumeFit AI API",
+        "status": "healthy",
+        "docs_url": "/docs",
+        "health_check_url": "/api/health"
+    }
 
 @app.get("/api/health")
 async def health_check():
