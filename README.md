@@ -30,50 +30,6 @@ When companies hire, they use ATS software to filter out resumes that don't matc
 
 ---
 
-## 🌐 Production Deployment Guide
-
-To deploy this project to the internet so anyone can use it, follow these steps:
-
-### 1. Deploy the Backend (API Server)
-We recommend deploying the Python backend to **Render** or **Railway**. Here is how to deploy it to **Render**:
-
-1. **Sign Up**: Go to [Render](https://render.com/) and create a free account.
-2. **Create Web Service**: Click **New +** and select **Web Service**.
-3. **Connect Repository**: Connect your GitHub repository (or choose a public repository URL: `https://github.com/Krishnasproject/Resume-Fit-AI.git`).
-4. **Configure Settings**:
-   - **Name**: `resumefit-backend`
-   - **Language**: `Python`
-   - **Build Command**: `pip install -r backend/requirements.txt`
-   - **Start Command**: `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT` (Wait, since we are inside the root folder, the import inside `main.py` is `from app.services...`. So we should set the working directory to `backend` or use python path. Render allows setting the **Root Directory** to `backend`. Let's configure **Root Directory** as `backend`. Then:
-     - **Build Command**: `pip install -r requirements.txt`
-     - **Start Command**: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-5. **Add Environment Variables**:
-   Under **Environment Variables**, click **Add Environment Variable** and add:
-   - `GEMINI_API_KEY`: Your Gemini API Key from Google AI Studio.
-   - `PORT`: `10000` (Render sets this automatically, but you can configure it explicitly).
-6. **Deploy**: Click **Create Web Service**. Render will build and deploy your backend. Copy your service's URL (e.g., `https://resumefit-backend.onrender.com`).
-
----
-
-### 2. Deploy the Frontend (Web Page)
-We recommend deploying the React frontend to **Vercel** or **Netlify**. Here is how to deploy it to **Vercel**:
-
-1. **Sign Up**: Go to [Vercel](https://vercel.com/) and connect your GitHub account.
-2. **Import Project**: Click **Add New** -> **Project** and import your repository.
-3. **Configure Framework and Directory**:
-   - Vercel will automatically detect Vite.
-   - Set **Root Directory** to `frontend`.
-4. **Set Environment Variables**:
-   Add a new environment variable:
-   - **Key**: `VITE_API_URL`
-   - **Value**: `https://resumefit-backend.onrender.com/api/analyze` (replace with your actual Render backend URL followed by `/api/analyze`).
-5. **Deploy**: Click **Deploy**. Vercel will compile your React site and give you a live public link!
-
-> [!NOTE]
-> Make sure to update the `origins` list in `backend/app/main.py` (CORS settings) to include your live Vercel URL, ensuring the backend accepts requests coming from your frontend website.
-
----
-
 ## 💻 Local Installation (For Developers)
 
 ### Prerequisites
